@@ -1,0 +1,298 @@
+{
+  "editors": [
+    {
+      "id": "uf_link",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Not Signed In",
+            "1": "OK",
+            "2": "No Answer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Offline",
+            "1": "Online",
+            "2": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf_fw",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Up To Date",
+            "1": "Update Available"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf_wan",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Down",
+            "1": "ACTIVE",
+            "2": "Standby"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf_active",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-4",
+          "names": {
+            "0": "No Internet",
+            "1": "Primary",
+            "2": "Secondary",
+            "3": "Backup",
+            "4": "Other"
+          }
+        }
+      ]
+    },
+    {
+      "id": "uf_ms",
+      "ranges": [
+        {
+          "uom": "42",
+          "min": 0,
+          "max": 100000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "uf_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "uf_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "uf_mbps",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "uf_tested",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Never",
+            "1": "Tested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "UniFi Watch",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "TESTALERT",
+            "name": "Send Test Alert",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "unet",
+      "name": "UniFi Internet",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Active Connection",
+          "editor": "uf_active"
+        },
+        {
+          "id": "GV1",
+          "name": "UniFi",
+          "editor": "uf_link"
+        },
+        {
+          "id": "GV2",
+          "name": "Devices Offline",
+          "editor": "uf_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "uwan",
+      "name": "Internet Connection",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "uf_wan"
+        },
+        {
+          "id": "GV4",
+          "name": "Download (Mbps)",
+          "editor": "uf_mbps"
+        },
+        {
+          "id": "GV5",
+          "name": "Upload (Mbps)",
+          "editor": "uf_mbps"
+        },
+        {
+          "id": "GV6",
+          "name": "Last Speed Test",
+          "editor": "uf_tested"
+        },
+        {
+          "id": "GV1",
+          "name": "Latency",
+          "editor": "uf_ms"
+        },
+        {
+          "id": "GV2",
+          "name": "Packet Loss",
+          "editor": "uf_pct"
+        },
+        {
+          "id": "GV3",
+          "name": "Uptime",
+          "editor": "uf_pct"
+        },
+        {
+          "id": "GV7",
+          "name": "24h Checks",
+          "editor": "uf_count"
+        },
+        {
+          "id": "GV8",
+          "name": "24h Avg Loss",
+          "editor": "uf_pct"
+        },
+        {
+          "id": "GV9",
+          "name": "24h Outages",
+          "editor": "uf_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "udev",
+      "name": "UniFi Device",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "uf_state"
+        },
+        {
+          "id": "GV1",
+          "name": "Firmware",
+          "editor": "uf_fw"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
