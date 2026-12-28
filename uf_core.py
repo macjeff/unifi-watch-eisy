@@ -368,3 +368,36 @@ def show(mgr, host, site, devices, tests):
         node.setDriver("ST", status)
         node.setDriver("GV1", firmware)
     mgr.nodes["inet"].setDriver("GV2", sum(1 for d in devices if d[2] == 0))
+    _ext_call("after_show", mgr, wans, active)
+
+
+_EXT = []
+
+
+def local_extension():
+    """Optional local_extension.py next to this file, for one install's own extras.
+    It may define after_show(mgr, wans, active). No file: nothing changes. A broken file is ignored."""
+    if not _EXT:
+        mod = None
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_extension.py")
+        if os.path.exists(path):
+            try:
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("uf_local_extension", path)
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+            except Exception as ex:
+                LOGGER.warning("local_extension.py ignored: %s" % type(ex).__name__)
+                mod = None
+        _EXT.append(mod)
+    return _EXT[0]
+
+
+def _ext_call(name, *args):
+    ext = local_extension()
+    fn = getattr(ext, name, None) if ext else None
+    if fn:
+        try:
+            fn(*args)
+        except Exception as ex:
+            LOGGER.warning("local_extension %s failed: %s" % (name, type(ex).__name__))

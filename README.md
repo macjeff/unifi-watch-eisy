@@ -35,3 +35,12 @@ Optional: alexa_device picks one Echo (empty or 0 = All Devices; otherwise its p
 7-day free trial, then $20.
 
 FULLY COMPATIBLE WITH NEW EISY PLUGINS.
+
+## Changelog
+
+1.0.1 - December 28, 2026
+- Small internal change: an optional local file can add extras after each check. No change for you unless you use one.
+
+1.0.0 - December 28, 2026
+- First store release.
+
