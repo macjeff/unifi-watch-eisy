@@ -46,6 +46,9 @@ FULLY COMPATIBLE WITH NEW EISY PLUGINS.
 
 ## Changelog
 
+1.0.3 - December 31, 2026
+- Fixed a start-up problem: after an eisy reboot it could stay at Not Signed In and never check UniFi.
+
 1.0.2 - December 30, 2026
 - The Echo for Alexa alerts can be chosen by its name (for example Kitchen) or its number. The Alexa instructions are rewritten step by step. Names need Alexa Devices 2.2 or newer.
 

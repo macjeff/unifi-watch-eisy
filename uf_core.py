@@ -230,9 +230,17 @@ def add_node(mgr, address, name, kind):
 
 def start(mgr):
     def first():
-        add_node(mgr, "inet", "UniFi Internet", "InternetNode")
-        for address, name in mgr.known.items():
-            add_node(mgr, address, name, "DeviceNode")
+        # right after an eisy boot the eisy can refuse the first connection; keep trying until the
+        # nodes are added, otherwise the plugin would sit at "Not Signed In" and never check UniFi
+        while True:
+            try:
+                add_node(mgr, "inet", "UniFi Internet", "InternetNode")
+                for address, name in list(mgr.known.items()):
+                    add_node(mgr, address, name, "DeviceNode")
+                break
+            except Exception as ex:
+                LOGGER.warning("UniFi Watch could not add its nodes yet, trying again: %s" % type(ex).__name__)
+                time.sleep(15)
         time.sleep(5)
         mgr.started = True
         run(mgr)
